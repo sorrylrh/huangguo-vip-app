@@ -17,6 +17,10 @@ jobs:
           flutter-version: '3.24.5'
           channel: stable
           cache: true
+      - name: Fix flutter SDK path
+        run: |
+          sed -i 's|new File(".*").getAbsolutePath()|System.getenv("FLUTTER_ROOT")|' android/settings.gradle
+          grep -n "flutterSdkPath" android/settings.gradle
       - name: Flutter pub get
         run: flutter pub get
       - name: Build APK
